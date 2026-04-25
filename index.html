@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shagai Game</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .game-container { text-align: center; margin-top: 50px; }
+        .dice { font-size: 50px; margin: 20px; }
+        .button { padding: 10px 20px; margin: 10px; font-size: 20px; }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1>Welcome to the Shagai Game</h1>
+        <p>Roll the dice and see if you win!</p>
+        <div class="dice" id="dice">🎲</div>
+        <button class="button" id="rollButton">Roll the Dice</button>
+        <p id="result"></p>
+    </div>
+    <script>
+        document.getElementById('rollButton').addEventListener('click', function() {
+            const result = Math.floor(Math.random() * 6) + 1;
+            document.getElementById('dice').innerHTML = result;
+            document.getElementById('result').innerHTML = result === 6 ? 'You win!' : 'Try again!';
+        });
+    </script>
+</body>
+</html>
